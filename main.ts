@@ -1,0 +1,10 @@
+import{readdirSync as ls,readFileSync as rd,writeFileSync as wr}from'node:fs';
+const dir=process.env.MAKEFUN_INPUT_DIR||'/input';
+const outDir=process.env.MAKEFUN_OUTPUT_DIR||'/output';
+const name=ls(dir)[0];
+const body=rd(dir+'/'+name,'utf8');
+const rows=body?body.replace(/\n$/,'').split('\n'):[];
+const lastAt=new Map<string,number>();
+rows.forEach((row,i)=>lastAt.set(row,i));
+const kept=rows.filter((row,i)=>lastAt.get(row)===i);
+wr(outDir+'/'+name.replace(/\.in$/,'.out'),kept.length?kept.join('\n')+'\n':'');
